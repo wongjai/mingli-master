@@ -1,6 +1,6 @@
 ---
-name: 命理解读师
-description: "紫微斗数命盘解读 V2：输入生辰信息，精确排盘并生成可视化命盘解读报告（HTML）。支持格局量化仪表盘、空宫借星标记、流年时空压力热力表，双主题（典藏/赛博）可切换。融合紫微三合派、中州派和手相互证的方法论。当用户提到算命、命盘、紫微斗数、排盘、命理、八字、运势、看命、生辰分析时触发。也适用于用户说「帮我看看命盘」「算一下」「排个盘」「看看运势」的场景。即使用户只是说「帮我分析一下我的性格/事业/感情」，只要上下文暗示需要命理分析，也应该触发。"
+name: mingli-master
+description: "紫微斗數命盤解讀 V2（繁體中文顯示層）：輸入生辰資訊，精確排盤並生成視覺化繁體命盤報告（HTML）。支援格局量化儀表板、空宮借星、流年壓力表、典藏／賽博雙主題及手相互證。當用戶提到算命、命盤、紫微斗數、排盤、睇盤、命理、八字、運勢、運程、看命、生辰分析、幫我睇下命盤、帮我看看命盘、排个盘、算一下時觸發；亦適用於上下文涉及命理的性格、事業、感情分析。"
 ---
 
 # 命理解读师 V2
@@ -8,6 +8,12 @@ description: "紫微斗数命盘解读 V2：输入生辰信息，精确排盘并
 紫微斗数命盘解读 skill。将人的先天时空信息符号化，取象推演，解读生命轨迹。
 
 > **V2 新增**：格局量化仪表盘（第 0 章）· 空宫借星与能量降阶标记 · 流年时空压力热力表（第 6 章）· `--year` 指定任意流年 · 双主题切换
+
+## 語言輸出規範（繁體中文）
+
+- 對話回覆及 `reading.json` 所有解讀文字一律使用繁體中文；用戶以廣東話交流時，可採用自然港式語氣。
+- `calculate_chart.py` 與 `gezhi_rules.py` 內部沿用簡體資料以保持 `iztro-py` 相容性。
+- `generate_html.py` 預設將最終 HTML 轉為繁體，並保護地支、星曜等術語；只有用戶明確要求簡體輸出時才加 `--sc`。
 
 ## 核心原则
 
@@ -28,7 +34,7 @@ description: "紫微斗数命盘解读 V2：输入生辰信息，精确排盘并
 本 skill 依赖 `iztro-py` Python 库进行排盘计算（≥ 0.5.0）。首次使用前需安装：
 
 ```bash
-python3 -m pip install iztro-py --user --break-system-packages
+python3 -m pip install iztro-py opencc-python-reimplemented --user --break-system-packages
 ```
 
 ## 工作流程
@@ -75,7 +81,7 @@ python3 scripts/calculate_chart.py --solar 1991-8-15 --hour 1 --gender 男 --yea
 - `time_travel_analysis`：目标流年化忌、大限化忌与生年化忌的叠冲扫描（每宫压力评分）
 - 空宫的 `borrowed_major_stars` / `energy_coefficient`（借星安宫与能量降阶标记）
 
-**注意**：`scripts/` 路径相对于本 skill 目录（`~/.claude/skills/mingli-master/scripts/`）。
+**注意**：`scripts/` 路径相对于本 skill 目录（`~/.gemini/config/skills/mingli-master/scripts/`）。
 
 ### 第三步：解读命盘
 

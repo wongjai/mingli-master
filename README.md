@@ -1,5 +1,11 @@
 # 命理解读师.skill
 
+> [!NOTE]
+> 本繁體顯示版 fork：[wongjai/mingli-master](https://github.com/wongjai/mingli-master)，源自 [learnwithu/mingli-master](https://github.com/learnwithu/mingli-master)。
+> 採用折衷方案：排盤及規則核心沿用上游，最終 HTML 經 `scripts/zh_convert.py` 轉為香港繁體，並使用 Noto Serif TC／LXGW WenKai TC 字體；方便日後同步上游。
+> 額外依賴：`python3 -m pip install opencc-python-reimplemented`。預設繁體輸出，加 `--sc` 保留簡體輸出。
+> Antigravity 全域 skill 安裝位置：`~/.gemini/config/skills/mingli-master`（指向此 repo），對話及 AI 解讀使用繁體中文。
+
 ![](assets/musk-mingpan.jpg)
 
 > *「Elon Musk 的命盘示例」*

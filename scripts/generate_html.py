@@ -18,6 +18,9 @@ import json
 import os
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from zh_convert import to_traditional
+
 HOUR_NAMES_MAP = {
     0: '早子时', 1: '丑时', 2: '寅时', 3: '卯时',
     4: '辰时', 5: '巳时', 6: '午时', 7: '未时',
@@ -298,7 +301,7 @@ def build_time_travel_card(tta):
     }
 
 
-def generate_html(chart_data, reading_data, template_path):
+def generate_html(chart_data, reading_data, template_path, traditional=True):
     with open(template_path, 'r', encoding='utf-8') as f:
         template = f.read()
 
@@ -393,6 +396,8 @@ def generate_html(chart_data, reading_data, template_path):
     for key, val in replacements.items():
         html = html.replace(key, str(val))
 
+    if traditional:
+        html = to_traditional(html)
     return html
 
 
@@ -402,6 +407,7 @@ def main():
     parser.add_argument('--reading', required=True, help='解读数据 JSON 文件')
     parser.add_argument('--template', help='HTML 模板路径（默认使用内置模板）')
     parser.add_argument('--output', required=True, help='输出 HTML 文件路径')
+    parser.add_argument('--sc', action='store_true', help='保留简体中文输出（默认转为繁体中文）')
 
     args = parser.parse_args()
 
@@ -416,7 +422,7 @@ def main():
         template_path = os.path.join(os.path.dirname(__file__), '..', 'templates', 'chart_template.html')
         template_path = os.path.abspath(template_path)
 
-    html = generate_html(chart_data, reading_data, template_path)
+    html = generate_html(chart_data, reading_data, template_path, traditional=not args.sc)
 
     with open(args.output, 'w', encoding='utf-8') as f:
         f.write(html)
